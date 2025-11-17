@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+================================================================
+File: src/main/resources/fxml/Barang.fxml
+Manage Barang (CRUD) Screen
+================================================================
+-->
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.inventaris.controller.BarangController"
+      spacing="20" style="-fx-padding: 30; -fx-background-color: #f7fafc;">
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Data Barang" styleClass="header-title">
+            <font><Font name="System Bold" size="24.0" /></font>
+        </Label>
+        
+        <Region HBox.hgrow="ALWAYS" />
+        
+        <!-- Search Field -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Cari barang..." 
+                      prefWidth="250" prefHeight="35" />
+            <Button text="🔍 Cari" onAction="#handleSearch" styleClass="btn-primary" />
+        </HBox>
+    </HBox>
+    
+    <Separator />
+    
+    <!-- Main Content -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        
+        <!-- Form Panel (Left) -->
+        <VBox spacing="15" styleClass="card" prefWidth="400" style="-fx-padding: 25;">
+            <Label text="Form Barang" styleClass="card-title">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+            
+            <Separator />
+            
+            <!-- Kode Barang -->
+            <VBox spacing="5">
+                <Label text="Kode Barang *" styleClass="field-label" />
+                <TextField fx:id="kodeBarangField" promptText="Contoh: BRG-001" />
+            </VBox>
+            
+            <!-- Nama Barang -->
+            <VBox spacing="5">
+                <Label text="Nama Barang *" styleClass="field-label" />
+                <TextField fx:id="namaBarangField" promptText="Nama barang" />
+            </VBox>
+            
+            <!-- Lokasi -->
+            <VBox spacing="5">
+                <Label text="Lokasi" styleClass="field-label" />
+                <TextField fx:id="lokasiField" promptText="Lokasi penyimpanan" />
+            </VBox>
+            
+            <!-- Jumlah Total & Tersedia -->
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Jumlah Total *" styleClass="field-label" />
+                    <TextField fx:id="jumlahTotalField" promptText="0" />
+                </VBox>
+                
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Tersedia *" styleClass="field-label" />
+                    <TextField fx:id="jumlahTersediaField" promptText="0" />
+                </VBox>
+            </HBox>
+            
+            <!-- Kondisi & Status -->
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Kondisi" styleClass="field-label" />
+                    <ComboBox fx:id="kondisiCombo" maxWidth="Infinity" />
+                </VBox>
+                
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Status" styleClass="field-label" />
+                    <ComboBox fx:id="statusCombo" maxWidth="Infinity" />
+                </VBox>
+            </HBox>
+            
+            <!-- Deskripsi -->
+            <VBox spacing="5">
+                <Label text="Deskripsi" styleClass="field-label" />
+                <TextArea fx:id="deskripsiArea" promptText="Deskripsi barang" 
+                         prefRowCount="3" wrapText="true" />
+            </VBox>
+            
+            <Separator />
+            
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="btnSave" text="💾 Simpan" onAction="#handleSave" 
+                       styleClass="btn-success" prefHeight="40" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnUpdate" text="✏️ Update" onAction="#handleUpdate" 
+                       styleClass="btn-primary" prefHeight="40" HBox.hgrow="ALWAYS" />
+            </HBox>
+            
+            <HBox spacing="10">
+                <Button fx:id="btnDelete" text="🗑️ Hapus" onAction="#handleDelete" 
+                       styleClass="btn-danger" prefHeight="40" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnClear" text="🔄 Clear" onAction="#handleClear" 
+                       styleClass="btn-secondary" prefHeight="40" HBox.hgrow="ALWAYS" />
+            </HBox>
+            
+            <Label text="* Wajib diisi" style="-fx-text-fill: #718096; -fx-font-size: 12px;" />
+        </VBox>
+        
+        <!-- Table Panel (Right) -->
+        <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS" style="-fx-padding: 25;">
+            <Label text="Daftar Barang" styleClass="card-title">
+                <font><Font name="System Bold" size="18.0" /></font>
+            </Label>
+            
+            <Separator />
+            
+            <TableView fx:id="barangTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colKode" text="Kode" prefWidth="100" />
+                    <TableColumn fx:id="colNama" text="Nama Barang" prefWidth="180" />
+                    <TableColumn fx:id="colLokasi" text="Lokasi" prefWidth="120" />
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="70" />
+                    <TableColumn fx:id="colTersedia" text="Tersedia" prefWidth="70" />
+                    <TableColumn fx:id="colKondisi" text="Kondisi" prefWidth="100" />
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="100" />
+                </columns>
+                <placeholder>
+                    <Label text="Belum ada data barang" style="-fx-text-fill: #a0aec0;" />
+                </placeholder>
+            </TableView>
+            
+            <Label text="Klik baris tabel untuk edit/hapus" 
+                   style="-fx-text-fill: #718096; -fx-font-size: 12px; -fx-font-style: italic;" />
+        </VBox>
+        
+    </HBox>
+    
+</VBox>

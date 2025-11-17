@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+================================================================
+File: src/main/resources/fxml/Dashboard.fxml
+Dashboard Screen
+================================================================
+-->
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="mainPane"
+            fx:controller="com.inventaris.controller.DashboardController"
+            prefHeight="700.0" prefWidth="1200.0">
+    
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="250.0" spacing="0">
+            
+            <!-- Sidebar Header -->
+            <VBox styleClass="sidebar-header" spacing="5">
+                <Label text="INVENTARIS" styleClass="sidebar-title">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Label text="BARANG" styleClass="sidebar-title">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+            </VBox>
+            
+            <!-- User Info -->
+            <VBox style="-fx-padding: 20px; -fx-spacing: 5;">
+                <Label fx:id="welcomeLabel" text="Selamat Datang" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" 
+                       wrapText="true" />
+                <Label fx:id="roleLabel" text="Administrator" 
+                       style="-fx-text-fill: #cbd5e0; -fx-font-size: 12px;" />
+            </VBox>
+            
+            <Separator style="-fx-background-color: #4a5568;" />
+            
+            <!-- Menu Buttons -->
+            <VBox fx:id="sidebarMenu" spacing="0" VBox.vgrow="ALWAYS">
+                <Button fx:id="btnDashboard" text="🏠  Dashboard" onAction="#handleDashboard"
+                        styleClass="menu-button" maxWidth="Infinity" />
+                
+                <Button fx:id="btnBarang" text="📦  Data Barang" onAction="#handleBarang"
+                        styleClass="menu-button" maxWidth="Infinity" />
+                
+                <Button fx:id="btnPeminjaman" text="🔄  Peminjaman" onAction="#handlePeminjaman"
+                        styleClass="menu-button" maxWidth="Infinity" />
+                
+                <Button fx:id="btnLaporan" text="📊  Laporan" onAction="#handleLaporan"
+                        styleClass="menu-button" maxWidth="Infinity" />
+                
+                <Button fx:id="btnUser" text="👥  Kelola User" onAction="#handleUser"
+                        styleClass="menu-button" maxWidth="Infinity" />
+                
+                <Region VBox.vgrow="ALWAYS" />
+                
+                <Separator style="-fx-background-color: #4a5568;" />
+                
+                <Button fx:id="btnLogout" text="🚪  Logout" onAction="#handleLogout"
+                        styleClass="menu-button" maxWidth="Infinity" 
+                        style="-fx-text-fill: #fc8181;" />
+            </VBox>
+            
+        </VBox>
+    </left>
+    
+    <!-- CENTER CONTENT -->
+    <center>
+        <VBox spacing="0">
+            
+            <!-- Header Bar -->
+            <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="20">
+                <Label text="Dashboard" styleClass="header-title">
+                    <font><Font name="System Bold" size="24.0" /></font>
+                </Label>
+                
+                <Region HBox.hgrow="ALWAYS" />
+                
+                <Label text="Sistem Inventaris Barang" styleClass="welcome-text" />
+            </HBox>
+            
+            <!-- Main Content -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: #f7fafc;">
+                <VBox spacing="25" style="-fx-padding: 30;">
+                    
+                    <!-- Statistics Cards -->
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25" />
+                            <ColumnConstraints percentWidth="25" />
+                            <ColumnConstraints percentWidth="25" />
+                            <ColumnConstraints percentWidth="25" />
+                        </columnConstraints>
+                        
+                        <!-- Total Barang Card -->
+                        <VBox styleClass="stat-card" spacing="10" GridPane.columnIndex="0">
+                            <Label text="Total Barang" styleClass="stat-label" />
+                            <Label fx:id="totalBarangLabel" text="0" styleClass="stat-value" 
+                                   style="-fx-text-fill: #667eea;" />
+                        </VBox>
+                        
+                        <!-- Tersedia Card -->
+                        <VBox styleClass="stat-card" spacing="10" GridPane.columnIndex="1">
+                            <Label text="Tersedia" styleClass="stat-label" />
+                            <Label fx:id="tersediaLabel" text="0" styleClass="stat-value" 
+                                   style="-fx-text-fill: #48bb78;" />
+                        </VBox>
+                        
+                        <!-- Dipinjam Card -->
+                        <VBox styleClass="stat-card" spacing="10" GridPane.columnIndex="2">
+                            <Label text="Dipinjam" styleClass="stat-label" />
+                            <Label fx:id="dipinjamLabel" text="0" styleClass="stat-value" 
+                                   style="-fx-text-fill: #ed8936;" />
+                        </VBox>
+                        
+                        <!-- Overdue Card -->
+                        <VBox styleClass="stat-card" spacing="10" GridPane.columnIndex="3">
+                            <Label text="Terlambat" styleClass="stat-label" />
+                            <Label fx:id="overdueLabel" text="0" styleClass="stat-value" 
+                                   style="-fx-text-fill: #f56565;" />
+                        </VBox>
+                    </GridPane>
+                    
+                    <!-- Recent Borrows Table -->
+                    <VBox styleClass="card" spacing="15">
+                        <Label text="Peminjaman Terbaru" styleClass="card-title">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Label>
+                        
+                        <TableView fx:id="recentBorrowTable" style="-fx-background-radius: 8;">
+                            <columns>
+                                <TableColumn fx:id="colPeminjam" text="Peminjam" prefWidth="200" />
+                                <TableColumn fx:id="colBarang" text="Barang" prefWidth="250" />
+                                <TableColumn fx:id="colTglPinjam" text="Tgl Pinjam" prefWidth="120" />
+                                <TableColumn fx:id="colDeadline" text="Deadline" prefWidth="120" />
+                                <TableColumn fx:id="colStatus" text="Status" prefWidth="150" />
+                            </columns>
+                            <placeholder>
+                                <Label text="Belum ada data peminjaman" style="-fx-text-fill: #a0aec0;" />
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                    
+                </VBox>
+            </ScrollPane>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>
